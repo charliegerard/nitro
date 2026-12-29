@@ -1,32 +1,25 @@
-# React + TypeScript + Vite
+# NITRO
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A webMIDI project working with the Alesis Nitro Max electronic drumkit to trigger visualizations as you play.
 
-Currently, two official plugins are available:
+Meant to be used with a projector connected to a computer but it works just fine without.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## How to use
 
-## React Compiler
+1. Connect your Alesis Nitro Max electronic drumkit to your computer.
+2. Open the website
+3. Start playing.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## MIDI notes
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+38: snare
+46: open hi-hat
+49: crash
+51: ride
+48: tom 1
+45: tom 2
+43: tom 3
+44: hi-hat pedal
+36: kick
+40: border snare
+42: closed hi-hat
