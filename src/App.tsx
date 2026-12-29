@@ -236,36 +236,14 @@ export const App = () => {
   return (
     <>
       {!appStarted && (
-        <section
-          style={{
-            width: "100%",
-            height: "100%",
-            position: "fixed",
-            zIndex: 10,
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-          }}
-        >
-          <div style={{ fontFamily: "Titillium Web" }}>
-            <h1 style={{ color: "white", fontSize: "100px" }}>NITRO</h1>
-            <p style={{ color: "white", fontSize: "20px" }}>
+        <section className="intro">
+          <div className="intro-content">
+            <h1>NITRO</h1>
+            <p>
               WebMIDI project working with the Alesis Nitro Max electronic
               drumkit to trigger animations as you play.
             </p>
-            <button
-              style={{
-                background: "none",
-                border: "1px solid white",
-                borderRadius: "5px",
-                padding: "10px 15px",
-                cursor: "pointer",
-                fontSize: "15px",
-              }}
-              onClick={() => setAppStarted(true)}
-            >
-              Start
-            </button>
+            <button onClick={() => setAppStarted(true)}>Start</button>
           </div>
         </section>
       )}

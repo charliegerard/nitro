@@ -1,0 +1,64 @@
+/* Start screen */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  font-family: "Titillium Web", system-ui, sans-serif;
+  text-align: center;
+  color: white;
+  /* Hint of violet light behind the text */
+  background: radial-gradient(
+    ellipse 60% 60% at 50% 50%,
+    rgba(139, 61, 255, 0.12),
+    transparent
+  );
+}
+
+.intro h1 {
+  margin: 0;
+  /* Balances the space that letter-spacing adds after the last letter */
+  padding-left: 0.12em;
+  font-size: clamp(48px, 11vw, 132px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.12em;
+  background: linear-gradient(100deg, #b0e2fa, #ae93f0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.intro p {
+  max-width: 32em;
+  margin: 16px auto 36px;
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.intro button {
+  padding: 10px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 6px;
+  background: none;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.2;
+  color: white;
+  cursor: pointer;
+}
+
+.intro button:hover {
+  border-color: #ae93f0;
+  background: rgba(139, 61, 255, 0.15);
+}
+
+.intro button:focus-visible {
+  outline: 2px solid #b9a5ec;
+  outline-offset: 3px;
+}
