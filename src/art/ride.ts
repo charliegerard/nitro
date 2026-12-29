@@ -1,38 +1,43 @@
-const ARMS = 3;
-const DOTS = 14;
+import { COLORS, TAU, easeOut, glow, neonStroke, onStage } from "./shared";
+import type { DrawAnimation } from "./shared";
 
-// Ride: spiral arms of dots unwinding from the centre
-// progress goes from 0 (just hit) to 1 (finished)
-export const drawRide = (
-  ctx: CanvasRenderingContext2D,
-  width: number,
-  height: number,
-  progress: number,
-) => {
-  const eased = 1 - (1 - progress) ** 3;
+const ARMS = 5;
+const ORBITS = 13;
 
-  ctx.save();
-  ctx.translate(width / 2, height / 2);
-  ctx.rotate(eased * Math.PI);
-  ctx.globalAlpha = 1 - progress;
-  ctx.fillStyle = "#2dd4bf";
+// Ride: a spiral galaxy of orbiting light around a bright bell
+export const drawRide: DrawAnimation = (ctx, width, height, progress) =>
+  onStage(ctx, width, height, (unit) => {
+    const fade = 1 - progress;
+    const eased = easeOut(progress);
 
-  for (let arm = 0; arm < ARMS; arm++) {
-    for (let i = 0; i < DOTS; i++) {
-      const t = (i + 1) / DOTS; // close to 0 at the centre, 1 at the tip
-      const angle = (arm / ARMS) * Math.PI * 2 + t * Math.PI * 1.2;
-      const distance = 30 + t * eased * 270;
+    glow(ctx, unit * 0.22, COLORS.gold, fade ** 2 * 0.5);
+
+    // Bell
+    ctx.beginPath();
+    ctx.arc(0, 0, unit * (0.035 + eased * 0.01), 0, TAU);
+    neonStroke(ctx, COLORS.gold, unit * (0.0015 + fade ** 3 * 0.005), fade);
+
+    for (let orbit = 0; orbit < ORBITS; orbit++) {
+      const t = (orbit + 1) / ORBITS; // close to 0 at the bell, 1 at the edge
+      const radius = unit * (0.05 + t * (0.08 + eased * 0.22));
+      const trail = 0.1 + fade ** 2 * 0.5;
+      // The light travels outwards, so the outer orbits appear slightly later
+      const appear = easeOut((progress - t * 0.12) * 12);
+
       ctx.beginPath();
-      ctx.arc(
-        Math.cos(angle) * distance,
-        Math.sin(angle) * distance,
-        3 + t * 7,
-        0,
-        Math.PI * 2,
+      for (let arm = 0; arm < ARMS; arm++) {
+        const angle = (arm / ARMS) * TAU + t * 2.4 + eased * (2.2 - t);
+        ctx.moveTo(
+          Math.cos(angle - trail) * radius,
+          Math.sin(angle - trail) * radius,
+        );
+        ctx.arc(0, 0, radius, angle - trail, angle);
+      }
+      neonStroke(
+        ctx,
+        COLORS.gold,
+        unit * (0.0012 + t * 0.0018),
+        fade ** 1.4 * appear * (1 - t * 0.4),
       );
-      ctx.fill();
     }
-  }
-
-  ctx.restore();
-};
+  });

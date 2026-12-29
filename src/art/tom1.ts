@@ -1,30 +1,29 @@
-const RINGS = 4;
+import { COLORS, TAU, easeOut, glow, neonStroke, onStage } from "./shared";
+import type { DrawAnimation } from "./shared";
 
-// High tom: rings rippling outwards one after another
-// progress goes from 0 (just hit) to 1 (finished)
-export const drawTom1 = (
-  ctx: CanvasRenderingContext2D,
-  width: number,
-  height: number,
-  progress: number,
-) => {
-  ctx.save();
-  ctx.translate(width / 2, height / 2);
-  ctx.strokeStyle = "#38bdf8";
+const RINGS = 6;
 
-  for (let i = 0; i < RINGS; i++) {
-    // Each ring starts a little later than the previous one
-    const delay = i * 0.12;
-    const local = (progress - delay) / (1 - delay);
-    if (local < 0) continue;
+// High tom: tight ripples spreading one after another, like a drop in water
+export const drawTom1: DrawAnimation = (ctx, width, height, progress) =>
+  onStage(ctx, width, height, (unit) => {
+    glow(ctx, unit * 0.25, COLORS.blue, (1 - progress) ** 3 * 0.8);
 
-    const eased = 1 - (1 - local) ** 3;
-    ctx.globalAlpha = 1 - local;
-    ctx.lineWidth = 2 + (1 - local) * 12;
-    ctx.beginPath();
-    ctx.arc(0, 0, 30 + eased * (240 - i * 40), 0, Math.PI * 2);
-    ctx.stroke();
-  }
+    for (let i = 0; i < RINGS; i++) {
+      // Each ring starts a little later and travels less far than the last
+      const delay = i * 0.07;
+      const local = (progress - delay) / (1 - delay);
+      if (local <= 0) continue;
 
-  ctx.restore();
-};
+      const fade = 1 - local;
+      const strength = 1 - i / RINGS;
+      const radius = unit * (0.03 + easeOut(local) * (0.32 - i * 0.045));
+      ctx.beginPath();
+      ctx.arc(0, 0, radius, 0, TAU);
+      neonStroke(
+        ctx,
+        COLORS.blue,
+        unit * (0.0015 + fade ** 2 * 0.007 * strength),
+        fade ** 1.5 * (0.4 + strength * 0.6),
+      );
+    }
+  });

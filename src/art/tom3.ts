@@ -1,40 +1,51 @@
-const LAYERS = ["#7c2d12", "#c2410c", "#fb923c"]; // back to front
-const POINTS = 90;
-const SIZE = 150;
-const WOBBLE = 0.35;
+import { COLORS, TAU, easeOut, glow, neonStroke, onStage } from "./shared";
+import type { DrawAnimation } from "./shared";
 
-// Low tom: a big, heavy blob that wobbles slowly, like a deep drum skin
-// progress goes from 0 (just hit) to 1 (finished)
-export const drawTom3 = (
-  ctx: CanvasRenderingContext2D,
-  width: number,
-  height: number,
-  progress: number,
-) => {
-  ctx.save();
-  ctx.translate(width / 2, height / 2);
-  ctx.globalAlpha = 1 - progress ** 2; // stays solid for longer, like a ringing low note
+const ECHOES = 5;
+const POINTS = 120;
+const WOBBLE = 0.28;
 
-  LAYERS.forEach((color, i) => {
-    // The front layer moves first and the ones behind follow, like an echo
-    const behind = LAYERS.length - 1 - i;
-    const local = Math.max(0, progress - behind * 0.06);
-    const eased = 1 - (1 - local) ** 3;
-    const radius = SIZE + eased * (30 + behind * 50);
+// Low tom: a heavy, molten drum skin that wobbles slowly and rings out
+export const drawTom3: DrawAnimation = (ctx, width, height, progress) =>
+  onStage(ctx, width, height, (unit) => {
+    const fade = 1 - progress;
 
     // Swings between stretched wide and stretched tall, settling into a circle
-    const wobble = Math.cos(local * Math.PI * 4) * (1 - local) ** 2 * WOBBLE;
+    const traceSkin = (time: number, radius: number) => {
+      const wobble = Math.cos(time * Math.PI * 4) * (1 - time) ** 2 * WOBBLE;
+      ctx.beginPath();
+      for (let i = 0; i < POINTS; i++) {
+        const angle = (i / POINTS) * TAU;
+        const r = radius * (1 + wobble * Math.cos(angle * 2));
+        ctx.lineTo(Math.cos(angle) * r, Math.sin(angle) * r);
+      }
+      ctx.closePath();
+    };
 
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    for (let j = 0; j < POINTS; j++) {
-      const angle = (j / POINTS) * Math.PI * 2;
-      const r = radius * (1 + wobble * Math.cos(angle * 2));
-      ctx.lineTo(Math.cos(angle) * r, Math.sin(angle) * r);
-    }
-    ctx.closePath();
+    glow(ctx, unit * 0.48, COLORS.ember, fade ** 2 * 0.5);
+
+    // Skin, dark in the middle and hot at the edge
+    const radius = unit * (0.2 + easeOut(progress) * 0.03);
+    const body = ctx.createRadialGradient(0, 0, 0, 0, 0, radius * 1.25);
+    body.addColorStop(0, `rgba(${COLORS.ember}, 0.08)`);
+    body.addColorStop(0.6, `rgba(${COLORS.ember}, 0.3)`);
+    body.addColorStop(1, `rgba(${COLORS.ember}, 0.95)`);
+    traceSkin(progress, radius);
+    ctx.globalAlpha = fade;
+    ctx.fillStyle = body;
     ctx.fill();
-  });
+    neonStroke(ctx, COLORS.ember, unit * (0.003 + fade ** 2 * 0.008), fade);
 
-  ctx.restore();
-};
+    // Echoes of the same wobble, later and further out
+    for (let i = 1; i <= ECHOES; i++) {
+      const time = progress - i * 0.05;
+      if (time <= 0) continue;
+      traceSkin(time, radius + unit * easeOut(time) * i * 0.04);
+      neonStroke(
+        ctx,
+        COLORS.ember,
+        unit * 0.0025,
+        fade ** 1.5 * (1 - i / (ECHOES + 1)) * 0.8,
+      );
+    }
+  });
