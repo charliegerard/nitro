@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import "./App.css";
 import { drawKick } from "./art/kick";
@@ -28,7 +28,9 @@ type Hit = { start: number; trail: number };
 
 const createLayer = () => document.createElement("canvas").getContext("2d")!;
 
-function App() {
+export const App = () => {
+  const [appStarted, setAppStarted] = useState(false);
+
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const hits = useRef(new Map<AnimationName, Hit>());
 
@@ -83,7 +85,8 @@ function App() {
 
       ctx.globalCompositeOperation = "source-over";
       ctx.globalAlpha = 1;
-      ctx.fillStyle = "#000";
+      // ctx.fillStyle = "#000";
+      ctx.fillStyle = "#171717";
       ctx.fillRect(0, 0, w, h);
 
       hits.current.forEach(({ start, trail }, name) => {
@@ -232,12 +235,44 @@ function App() {
 
   return (
     <>
+      {!appStarted && (
+        <section
+          style={{
+            width: "100%",
+            height: "100%",
+            position: "fixed",
+            zIndex: 10,
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        >
+          <div style={{ fontFamily: "Titillium Web" }}>
+            <h1 style={{ color: "white", fontSize: "100px" }}>NITRO</h1>
+            <p style={{ color: "white", fontSize: "20px" }}>
+              WebMIDI project working with the Alesis Nitro Max electronic
+              drumkit to trigger animations as you play.
+            </p>
+            <button
+              style={{
+                background: "none",
+                border: "1px solid white",
+                borderRadius: "5px",
+                padding: "10px 15px",
+                cursor: "pointer",
+                fontSize: "15px",
+              }}
+              onClick={() => setAppStarted(true)}
+            >
+              Start
+            </button>
+          </div>
+        </section>
+      )}
       <canvas
         ref={canvasRef}
         style={{ position: "fixed", inset: 0, width: "100%", height: "100%" }}
       />
     </>
   );
-}
-
-export default App;
+};
