@@ -6,6 +6,8 @@ Meant to be used with a projector connected to a computer but it works just fine
 
 ## Demo
 
+<video src="https://charliegerard.dev/assets/nitro-demo-2-small-9BAdZ3aN.mp4" controls muted width="100%"></video>
+
 Check out the [blog post](https://charliegerard.dev/posts/nitro)
 
 ## How to use
