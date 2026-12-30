@@ -1,20 +1,15 @@
 import { clamp } from "./art/shared";
 
-// Set in the .env file
 const BRIDGE_URL = import.meta.env.VITE_HUE_BRIDGE_URL;
 const AUTH_KEY = import.meta.env.VITE_HUE_AUTH_KEY;
 const LIGHTS_URL = `${BRIDGE_URL}/api/${AUTH_KEY}/lights`;
 
 const LIGHT_NAMES = ["Drum lights", "Hue lightstrip"];
 
-// The bridge handles about 10 light commands per second, so with 2 lights
-// each one can be updated every 200ms
 const MIN_INTERVAL = 200;
 const MIN_BRIGHTNESS = 40;
 const MAX_BRIGHTNESS = 254;
 
-// More saturated versions of the animation colours ("r, g, b"), because pale
-// colours look white on real lights. Keeping one channel at 0 avoids that
 const DRUM_COLORS = {
   kick: "150, 0, 255", // violet
   hihat: "180, 0, 255", // purple (the animation's ice blue looks white)

@@ -194,18 +194,18 @@ export const App = () => {
 
   const noteOn = (note: number, velocity: number) => {
     /*
-                  38: snare
-                  46: open hi-hat
-                  49: crash
-                  51: ride
-                  48: tom 1
-                  45: tom 2
-                  43: tom 3
-                  44: hi-hat pedal
-                  36: kick
-                  40: border snare
-                  42: closed hi-hat
-                  */
+    38: snare
+    46: open hi-hat
+    49: crash
+    51: ride
+    48: tom 1
+    45: tom 2
+    43: tom 3
+    44: hi-hat pedal
+    36: kick
+    40: border snare
+    42: closed hi-hat
+    */
 
     switch (note) {
       case 38: // snare

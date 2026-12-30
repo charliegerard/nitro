@@ -1,8 +1,12 @@
 # NITRO
 
-A webMIDI project working with the Alesis Nitro Max electronic drumkit to trigger visualizations as you play.
+A web MIDI project working with the Alesis Nitro Max electronic drumkit to trigger visualizations as you play.
 
 Meant to be used with a projector connected to a computer but it works just fine without.
+
+## Demo
+
+Check out the [blog post](https://charliegerard.dev/posts/nitro)
 
 ## How to use
 
