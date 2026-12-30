@@ -18,6 +18,7 @@ Check out the [blog post](https://charliegerard.dev/posts/nitro)
 
 ## MIDI notes
 
+```
 38: snare
 46: open hi-hat
 49: crash
@@ -29,3 +30,4 @@ Check out the [blog post](https://charliegerard.dev/posts/nitro)
 36: kick
 40: border snare
 42: closed hi-hat
+```
