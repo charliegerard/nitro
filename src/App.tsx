@@ -9,9 +9,10 @@ import { drawTom2 } from "./art/tom2";
 import { drawTom3 } from "./art/tom3";
 import { drawCrash } from "./art/crash";
 import { drawRide } from "./art/ride";
+import { connectLights, lightHit } from "./lights";
 
 const DURATION = 400;
-const MAX_VELOCITY = 130;
+const MAX_VELOCITY = 127;
 const MAX_TRAIL = 1600; // ms a trail lasts after the hardest possible hit
 const animations = {
   kick: drawKick,
@@ -41,6 +42,7 @@ export const App = () => {
       start: performance.now(),
       trail: strength * MAX_TRAIL,
     });
+    lightHit(name, strength);
   };
 
   useEffect(() => {
@@ -85,8 +87,8 @@ export const App = () => {
 
       ctx.globalCompositeOperation = "source-over";
       ctx.globalAlpha = 1;
-      // ctx.fillStyle = "#000";
-      ctx.fillStyle = "#171717";
+      ctx.fillStyle = "#000";
+      // ctx.fillStyle = "#171717";
       ctx.fillRect(0, 0, w, h);
 
       hits.current.forEach(({ start, trail }, name) => {
@@ -153,38 +155,42 @@ export const App = () => {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  // useEffect(() => {
-  //   navigator.requestMIDIAccess().then(
-  //     (midiAccess) => {
-  //       for (var input of midiAccess.inputs.values()) {
-  //         input.onmidimessage = (midiMessage: {
-  //           data: [number, number, number];
-  //         }) => {
-  //           var command = midiMessage.data[0];
-  //           var note = midiMessage.data[1];
-  //           var velocity =
-  //             midiMessage.data.length > 2 ? midiMessage.data[2] : 0; // a velocity value might not be included with a noteOff command
+  useEffect(() => {
+    navigator.requestMIDIAccess().then(
+      (midiAccess) => {
+        for (var input of midiAccess.inputs.values()) {
+          input.onmidimessage = (midiMessage: {
+            data: [number, number, number];
+          }) => {
+            var command = midiMessage.data[0];
+            var note = midiMessage.data[1];
+            var velocity =
+              midiMessage.data.length > 2 ? midiMessage.data[2] : 0; // a velocity value might not be included with a noteOff command
 
-  //           switch (command) {
-  //             case 153: // noteOn
-  //               if (velocity > 0) {
-  //                 noteOn(note, velocity);
-  //               } else {
-  //                 noteOff(note);
-  //               }
-  //               break;
-  //             case 248: // noteOff
-  //               noteOff(note);
-  //               break;
-  //           }
-  //         };
-  //       }
-  //     },
-  //     () => {
-  //       console.log("error");
-  //     },
-  //   );
-  // }, []);
+            switch (command) {
+              case 153: // noteOn
+                if (velocity > 0) {
+                  noteOn(note, velocity);
+                } else {
+                  noteOff(note);
+                }
+                break;
+              case 248: // noteOff
+                noteOff(note);
+                break;
+            }
+          };
+        }
+      },
+      () => {
+        console.log("error");
+      },
+    );
+  }, []);
+
+  useEffect(() => {
+    connectLights();
+  }, []);
 
   const noteOn = (note: number, velocity: number) => {
     /*
